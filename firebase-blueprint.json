@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized teacher or proctor operator account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["superadmin", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "createdAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Exam metadata, grade level, subject, duration, and active state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "gradeLevel": { "type": "string", "maxLength": 40 },
+        "durationMinutes": { "type": "number" },
+        "kkm": { "type": "number" },
+        "tokenEnabled": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "questionCount": { "type": "number" },
+        "selectedQuestionIds": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subject", "gradeLevel", "durationMinutes", "tokenEnabled", "isActive", "questionCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExamAdminSecret": {
+      "title": "ExamAdminSecret",
+      "description": "Admin-only exam token plaintext reference.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "token": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "token", "updatedAt"]
+    },
+    "ExamTokenLookup": {
+      "title": "ExamTokenLookup",
+      "description": "Hashed exam token verification document.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "active", "updatedAt"]
+    },
+    "Narrative": {
+      "title": "Narrative",
+      "description": "Shared reading passage or stimulus linked to one or more exam questions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 30000 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "title", "content", "imageUrl", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Exam question item supporting PG, PG Kompleks, Esai, LaTeX, and WebP images.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "narrativeId": { "type": "string", "maxLength": 128 },
+        "orderIndex": { "type": "number" },
+        "type": { "type": "string", "enum": ["pg", "pg_kompleks", "true_false", "fill_in_blank", "matching", "ordering", "esai", "esai_uraian"] },
+        "prompt": { "type": "string", "maxLength": 15000 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "options": { "type": "array" },
+        "correctOptionIds": { "type": "array" },
+        "essayKeywords": { "type": "array" },
+        "matchingPairs": { "type": "array" },
+        "weight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "narrativeId", "orderIndex", "type", "prompt", "imageUrl", "options", "correctOptionIds", "essayKeywords", "weight", "createdAt", "updatedAt"]
+    },
+    "ExamPackage": {
+      "title": "ExamPackage",
+      "description": "Compiled single-fetch student exam payload without answer keys.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "gradeLevel": { "type": "string", "maxLength": 40 },
+        "durationMinutes": { "type": "number" },
+        "kkm": { "type": "number" },
+        "narratives": { "type": "array" },
+        "questions": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "title", "subject", "gradeLevel", "durationMinutes", "narratives", "questions", "updatedAt"]
+    },
+    "ExamAnswerKey": {
+      "title": "ExamAnswerKey",
+      "description": "Answer key map for grading on exam submission.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "keys": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "keys", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Registered student roster managed by admin.",
+      "type": "object",
+      "properties": {
+        "nisn": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "gradeLevel": { "type": "string", "maxLength": 40 },
+        "className": { "type": "string", "maxLength": 40 },
+        "authHash": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nisn", "name", "gradeLevel", "className", "authHash", "createdAt", "updatedAt"]
+    },
+    "StudentAuthLookup": {
+      "title": "StudentAuthLookup",
+      "description": "Hashed NISN+password credential lookup without exposing student list.",
+      "type": "object",
+      "properties": {
+        "nisn": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 120 },
+        "gradeLevel": { "type": "string", "maxLength": 40 },
+        "className": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nisn", "name", "gradeLevel", "className", "updatedAt"]
+    },
+    "ExamSession": {
+      "title": "ExamSession",
+      "description": "Live student exam attempt, answers, score, and anti-cheat strike state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "gradeLevel": { "type": "string", "maxLength": 40 },
+        "nisn": { "type": "string", "maxLength": 40 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "violation_warning", "locked_violation", "finished"] },
+        "gradingStatus": { "type": "string", "enum": ["pending_manual", "graded"] },
+        "violationCount": { "type": "number" },
+        "answers": { "type": "object" },
+        "flaggedQuestions": { "type": "array" },
+        "questionOrder": { "type": "array" },
+        "answeredCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "manualScores": { "type": "object" },
+        "manualNotes": { "type": "object" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "finishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "examTitle", "subject", "gradeLevel", "nisn", "studentName", "className", "ownerUid", "status", "violationCount", "answers", "flaggedQuestions", "questionOrder", "answeredCount", "totalQuestions", "score", "correctCount", "startedAt", "lastActiveAt"]
+    },
+    "ViolationLog": {
+      "title": "ViolationLog",
+      "description": "Audit log for anti-cheat browser events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisn": { "type": "string", "maxLength": 40 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["tab_switch", "window_blur", "fullscreen_exit", "blocked_shortcut", "context_menu"] },
+        "detail": { "type": "string", "maxLength": 300 },
+        "strikeNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sessionId", "examId", "nisn", "studentName", "ownerUid", "type", "detail", "strikeNumber", "createdAt"]
+    },
+    "DatabaseConfig": {
+      "title": "DatabaseConfig",
+      "description": "Public client database provider config (Firebase or Supabase Project URL & Anon Key).",
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "enum": ["firebase", "supabase"] },
+        "supabaseUrl": { "type": "string", "maxLength": 300 },
+        "supabaseAnonKey": { "type": "string", "maxLength": 600 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["provider", "supabaseUrl", "supabaseAnonKey", "updatedBy", "updatedAt"]
+    },
+    "AdminAuthConfig": {
+      "title": "AdminAuthConfig",
+      "description": "Salted PBKDF2-SHA256 admin password hash configuration.",
+      "type": "object",
+      "properties": {
+        "salt": { "type": "string", "maxLength": 128 },
+        "passwordHash": { "type": "string", "maxLength": 128 },
+        "iterations": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salt", "passwordHash", "iterations", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized teacher and proctor admin accounts."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Exam schedules and metadata."
+    },
+    "/exam_admin_secrets/{examId}": {
+      "schema": { "$ref": "#/entities/ExamAdminSecret" },
+      "description": "Admin-only exam token plaintext storage."
+    },
+    "/exam_tokens/{tokenHash}": {
+      "schema": { "$ref": "#/entities/ExamTokenLookup" },
+      "description": "Hashed token verification documents."
+    },
+    "/narratives/{narrativeId}": {
+      "schema": { "$ref": "#/entities/Narrative" },
+      "description": "Reading passages linked to exam questions."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Question bank items managed by teachers/admins."
+    },
+    "/exam_packages/{examId}": {
+      "schema": { "$ref": "#/entities/ExamPackage" },
+      "description": "Single-fetch bundled exam payload for students."
+    },
+    "/exam_answer_keys/{examId}": {
+      "schema": { "$ref": "#/entities/ExamAnswerKey" },
+      "description": "Compiled answer keys for automatic scoring on finish."
+    },
+    "/students/{nisn}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student roster managed by admins."
+    },
+    "/student_auth/{authHash}": {
+      "schema": { "$ref": "#/entities/StudentAuthLookup" },
+      "description": "Hashed student credential lookup documents."
+    },
+    "/exam_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ExamSession" },
+      "description": "Live student exam sessions and proctoring state."
+    },
+    "/violation_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ViolationLog" },
+      "description": "Real-time anti-cheat violation audit trail."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/DatabaseConfig" },
+      "description": "Synchronized public client database connection config managed by Admin."
+    }
+  }
+}

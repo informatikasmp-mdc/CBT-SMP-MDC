@@ -1,0 +1,6 @@
+{
+  "name": "CBT Online Sekolah",
+  "description": "Sistem Computer Based Test (CBT) Online berstandar ANBK dengan anti-cheat 3-strike, editor soal KaTeX & wacana, pemantauan proktor real-time, dan ekspor nilai Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
